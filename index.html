@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Кадр — подберите фильм на вечер, посмотрите трейлер и сохраните кино в избранное.">
+  <title>Кадр — онлайн-кинотеатр</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="preload" href="img/neon.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="movies.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Кадр, главная"><img src="img/logo.svg" alt="">КАДР</a>
+    <nav aria-label="Разделы">
+      <a href="#home" data-icon="home">Главная</a>
+      <a href="#catalog" data-icon="grid">Каталог</a>
+      <a href="#saved" data-icon="bookmark">Избранное</a>
+    </nav>
+    <div class="tools">
+      <button data-go="search" aria-label="Найти фильм" title="Поиск" data-icon="search"></button>
+      <button id="profile" aria-expanded="false" aria-controls="menu" aria-label="Профиль и настройки">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="av" x1="0" x2=".8" y2="1"><stop stop-color="#ffac84"/><stop offset=".45" stop-color="#fb607c"/><stop offset="1" stop-color="#7c47eb"/></linearGradient></defs>
+          <circle cx="20" cy="20" r="20" fill="url(#av)"/>
+          <g transform="rotate(-10 20 20)" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round"><path d="M14 15v3m12-3v3M12 24Q20 33 28 24"/></g>
+        </svg>
+      </button>
+      <aside id="menu" hidden>
+        <strong>Мой профиль</strong>
+        <button data-go="history" data-icon="history">История просмотров</button>
+        <button data-go="random" data-icon="shuffle">Случайный фильм</button>
+        <label><span>Анимации</span><input type="checkbox" id="motion"></label>
+      </aside>
+    </div>
+  </header>
+  <main>
+    <div id="home">
+      <section id="hero" aria-label="Выбор редакции" aria-roledescription="Карусель">
+        <div id="art"></div>
+        <div id="rain" aria-hidden="true"></div>
+        <div id="feature" aria-live="polite"></div>
+        <div id="switcher"></div>
+      </section>
+      <div id="shelves"></div>
+    </div>
+    <section id="library" hidden>
+      <div class="row"><h1 id="page-title"></h1><button id="clear" hidden>Очистить историю</button></div>
+      <div class="query">
+        <span data-icon="search"></span>
+        <input id="query" type="search" aria-label="Поиск" placeholder="Название, актёр или режиссёр" autocomplete="off">
+      </div>
+      <div class="filters">
+        <label><select aria-label="Жанр" id="genre"><option value="">Все жанры</option></select></label>
+        <label><select aria-label="Сортировка" id="order">
+          <option value="popular">По популярности</option>
+          <option value="rating">По рейтингу</option>
+          <option value="year">По году выхода</option>
+          <option value="title">По названию</option>
+        </select></label>
+        <button data-go="reset" id="reset">Сбросить</button>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+  <footer><span>Кадр © 2026<span class="credit">Илья Князев, ПИ-301</span></span><button data-go="random" data-icon="shuffle">Случайный фильм</button></footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
